@@ -3,7 +3,6 @@
 CONFIG_DIR="$HOME/.config/nvim-unity"
 CONFIG_FILE="$CONFIG_DIR/config.json"
 NVIM_PATH="nvim"
-SOCKET="$HOME/.cache/nvimunity.sock"
 mkdir -p "$CONFIG_DIR"
 
 # Cria config.json se não existir
@@ -15,8 +14,16 @@ fi
 LAST_PROJECT=$(jq -r '.last_project' "$CONFIG_FILE")
 
 # Argumentos
-FILE="$1"
-LINE="${2:-1}"
+if [ $# -eq 2 ]
+then
+    SOCKET="$HOME/.cache/nvimunity.sock"
+    FILE="$1"
+    LINE="${2:-1}"
+else
+    SOCKET="$1"
+    FILE="$2"
+    LINE="${3:-1}"
+fi
 
 if ! [[ "$LINE" =~ ^[1-9][0-9]*$ ]]; then
   LINE="1"
